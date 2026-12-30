@@ -1,5 +1,7 @@
 # tum_plotter
 
+[![CI](https://github.com/vader-droid33/tum_plotter/actions/workflows/ci.yml/badge.svg)](https://github.com/vader-droid33/tum_plotter/actions/workflows/ci.yml)
+
 A lightweight CLI tool for visualising and comparing SLAM trajectories from TUM format files. Produces publication-ready plots with APE statistics, useful for anyone evaluating localisation algorithms.
 
 ![Trajectory Comparison](examples/trajectory_comparison.png)
@@ -57,10 +59,10 @@ Each line: `timestamp x y z qx qy qz qw`
 
 ## Alignment Methods
 
-    --correct-scale    Sim(3) , 7DOF (translation + rotation + scale)
+    --correct-scale    Sim(3), 7DOF (translation + rotation + scale)
                        Use for monocular visual SLAM (scale is ambiguous)
 
-    (default)          SE(3) , 6DOF (translation + rotation, scale fixed at 1.0)
+    (default)          SE(3), 6DOF (translation + rotation, scale fixed at 1.0)
                        Use for LiDAR SLAM and metric-scale algorithms
 
 ## Python API

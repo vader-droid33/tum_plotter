@@ -88,7 +88,7 @@ def compute_ape(est_aligned, gt_matched):
 
 # -- Plotting ------------------------------------------------------------------
 
-# Colour palette � clean and publication-ready
+# Colour palette: clean and publication-ready
 COLOURS = [
     '#2196F3',  # blue
     '#F44336',  # red
@@ -324,7 +324,7 @@ def plot_ape_over_time(args, gt_data, traj_data):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='tum_plotter � Visualise and compare SLAM trajectories',
+        description='tum_plotter: Visualise and compare SLAM trajectories',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -364,7 +364,7 @@ Examples:
                         default='traj', help='Plot mode (default: traj)')
     parser.add_argument('--correct-scale', dest='correct_scale',
                         action='store_true',
-                        help='Apply scale correction (Sim3) � use for monocular SLAM')
+                        help='Apply scale correction (Sim3), use for monocular SLAM')
     parser.add_argument('--t-max-diff', dest='t_max_diff', type=float,
                         default=0.5,
                         help='Max timestamp difference for association (default: 0.5s)')
@@ -394,7 +394,7 @@ Examples:
             sys.exit(1)
         t_gt, xyz_gt = load_tum(args.gt)
         gt_data = (t_gt, xyz_gt)
-        print(f"Loaded GT: {Path(args.gt).name} � {len(t_gt)} poses")
+        print(f"Loaded GT: {Path(args.gt).name}: {len(t_gt)} poses")
 
     # Load trajectories
     labels = args.labels or []
@@ -406,7 +406,7 @@ Examples:
         t_est, xyz_est = load_tum(traj_file)
         label = labels[i] if i < len(labels) else Path(traj_file).stem
         traj_data.append((label, (t_est, xyz_est)))
-        print(f"Loaded: {label} � {len(t_est)} poses")
+        print(f"Loaded: {label}: {len(t_est)} poses")
 
     if not gt_data and not traj_data:
         print("Error: No valid trajectory files loaded.")
